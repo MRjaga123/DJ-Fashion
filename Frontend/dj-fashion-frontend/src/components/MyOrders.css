@@ -1,0 +1,230 @@
+
+.my-orders {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 22px 50px;
+  color: #172b45;
+}
+
+.my-orders > h1 {
+  font-size: 34px;
+  margin-bottom: 30px;
+  color: #102746;
+}
+
+.my-order-card {
+  background: #fff;
+  border: 1px solid #e1e7ef;
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 28px rgba(16, 39, 70, .07);
+}
+
+.order-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e9edf2;
+  margin-bottom: 20px;
+}
+
+.order-heading h2 {
+  margin: 0;
+  color: #102746;
+  font-size: 23px;
+}
+
+.order-status {
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #edf1f6;
+  color: #334b67;
+}
+
+.order-status.pending { background: #fff3d9; color: #946000; }
+.order-status.confirmed { background: #e5f0ff; color: #1556a0; }
+.order-status.shipped { background: #eee8ff; color: #6941a5; }
+.order-status.delivered { background: #e2f5e9; color: #187442; }
+.order-status.cancelled { background: #ffe6e6; color: #bd3030; }
+
+.my-order-card > p {
+  color: #64748b;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.my-order-card h3 {
+  color: #102746;
+  margin: 24px 0 13px;
+}
+
+.order-tracking {
+  background: #f7f9fc;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 22px 0;
+}
+
+.order-tracking h3 {
+  margin: 0 0 25px;
+}
+
+.tracking-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.tracking-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tracking-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  background: #dce3ec;
+  color: #63758b;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tracking-step.completed .tracking-circle,
+.tracking-step.current .tracking-circle {
+  background: #102746;
+  color: white;
+}
+
+.tracking-step.current .tracking-circle {
+  outline: 5px solid #dce7f4;
+}
+
+.tracking-step-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #75849a;
+}
+
+.tracking-step.completed .tracking-step-label,
+.tracking-step.current .tracking-step-label {
+  color: #102746;
+}
+
+.tracking-line {
+  position: absolute;
+  height: 3px;
+  background: #dce3ec;
+  width: calc(100% - 34px);
+  top: 16px;
+  left: calc(50% + 17px);
+  z-index: -1;
+}
+
+.tracking-line.completed-line {
+  background: #102746;
+}
+
+.tracking-message {
+  text-align: center;
+  color: #536982;
+  margin: 22px 0 0;
+  font-size: 14px;
+}
+
+.tracking-cancelled {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  background: #fff0f0;
+  border-radius: 10px;
+  color: #b42323;
+  margin: 20px 0;
+}
+
+.tracking-cancelled-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #b42323;
+  color: white;
+}
+
+.tracking-cancelled p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.my-order-item {
+  background: #f7f9fc;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 10px 0;
+}
+
+.my-order-item p {
+  margin: 6px 0;
+  color: #536982;
+}
+
+.my-order-item strong {
+  color: #102746;
+}
+
+.cancel-order-button,
+.my-orders button {
+  border: 0;
+  background: #a83232;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.cancel-order-button:hover {
+  background: #812525;
+}
+
+.cancel-order-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.order-error {
+  background: #fff0f0;
+  color: #b42323;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.my-orders > p {
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .my-orders { margin-top: 25px; padding: 0 14px 35px; }
+  .my-orders > h1 { font-size: 27px; }
+  .my-order-card { padding: 17px; }
+  .order-heading { align-items: flex-start; flex-direction: column; }
+  .tracking-timeline { gap: 2px; }
+  .tracking-step-label { font-size: 10px; }
+  .tracking-circle { width: 28px; height: 28px; }
+  .tracking-line { top: 13px; left: calc(50% + 14px); width: calc(100% - 28px); }
+}
