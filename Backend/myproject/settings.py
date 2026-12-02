@@ -25,7 +25,9 @@ SECRET_KEY = 'django-insecure--!u_h)r$_-^ljvz5e$g37eh-k38=d0sx#!(z_%l%4m_kp+ddna
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*'] #for deployment
+STATIC_ROOT = BASE_DIR / 'staticfiles' #for deployment
 
 
 # Application definition
@@ -56,6 +58,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    
+    #for deployment
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     
     'corsheaders.middleware.CorsMiddleware',
     
